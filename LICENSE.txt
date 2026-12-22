@@ -1,0 +1,98 @@
+SciSlide Desktop | Proprietary End-User Licence Agreement
+Ubuntu edition 0.16.1, package revision 0.16.1-2
+Licence version 1.0 | 22 December 2026
+Copyright © 2026 Deependra Sharma. All rights reserved.
+
+1. Scope and acceptance
+
+This agreement is between Deependra Sharma (the developer) and you as an
+individual user. It covers the SciSlide Desktop Ubuntu installer, launcher,
+offline editor and accompanying materials supplied with this release.
+Read these terms before installing. By installing or using this release
+after receiving these terms, you agree to them. If you do not agree,
+do not install or use this release.
+
+2. What you may do
+
+The developer grants you a worldwide, non-exclusive, non-transferable
+licence, free of charge and without royalties, for the copyright term
+of this release, subject to section 7. You may install and run SciSlide
+on devices you own or are authorised to use, including university devices,
+and keep reasonable backup copies for your own use.
+
+You may use SciSlide for personal, non-commercial purposes, education,
+teaching and non-commercial academic research. This includes lectures,
+thesis defences, conference talks and academic publications. A salary,
+stipend, research grant or conference travel reimbursement alone does
+not make those activities commercial.
+
+Business operations, paid client projects, commercial training and
+institution-wide deployment require separate written permission from
+the developer. To request permission, contact the developer through the
+official channel from which you obtained SciSlide. Describe the intended
+use and number of users. Silence does not grant permission.
+
+3. Your presentations
+
+You retain your rights in the content you create or import. You may
+edit, share and publish your projects, slides, PDFs, PowerPoint exports
+and recordings made under this licence. You may include the SciSlide
+themes and visual elements that appear in those outputs as part of the
+presentation. You may remove the optional closing slide. No attribution
+to SciSlide is required in your own work.
+
+You are responsible for rights to third-party content you include.
+You may share a project file with colleagues without distributing a copy
+of the editor. They can obtain SciSlide separately.
+
+4. Restrictions
+
+Unless the developer gives written permission or section 5 applies,
+you may not do any of the following.
+
+- Sell, rent, sublicense, redistribute, mirror or bundle the software
+  or its installer, even if unchanged or supplied free of charge.
+  You may share the official download link.
+- Modify, rebrand or distribute a derivative version of the software.
+- Extract or reuse the code, templates, icons or other application
+  assets in another product, or offer the editor as a hosted service.
+- Reverse engineer, decompile or disassemble the software.
+- Remove ownership notices from the software or misrepresent yourself
+  as its developer. This does not restrict the choices in section 3.
+
+5. Rights preserved
+
+The developer and any third-party rights holders retain their respective
+rights in the software. No ownership is transferred. Third-party
+components remain subject to their own licences, which prevail for those
+components if terms conflict.
+
+Nothing in this agreement limits rights or exceptions that applicable
+law does not allow the parties to exclude, including any applicable
+rights concerning backup, study, testing, adaptation or interoperability.
+This agreement does not restrict independent work that uses no protected
+SciSlide material.
+
+6. Warranty and liability
+
+Keep independent copies of your work and check exported slides before
+relying on them. To the extent permitted by applicable law, SciSlide is
+provided as is, without warranties of fitness for a particular purpose,
+uninterrupted operation or error-free results. The developer does not
+promise updates or support. To the extent permitted by law, the developer
+is not liable for indirect or consequential loss arising from use of
+the software. Mandatory consumer rights and liabilities remain intact.
+
+7. Termination and governing law
+
+You may end this licence at any time by removing your copies. The
+developer may terminate it by written notice if you materially breach
+these terms and do not remedy the breach within 30 days after written
+notice describing it. On termination, stop using SciSlide and remove
+your copies, including backups, except where the law permits retention.
+Section 3 continues to apply to presentations lawfully created before
+termination. Sections 5, 6 and this paragraph continue where relevant.
+
+Indian law governs this agreement, subject to mandatory protections
+and jurisdiction rules that apply where you live. Any additional
+permissions must be in writing from the developer.

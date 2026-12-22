@@ -1,0 +1,32 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: SciSlide
+Label: SciSlide
+Suite: stable
+Codename: stable
+Date: Tue, 22 Dec 2026 03:16:45 GMT
+Architectures: amd64 arm64
+Components: main
+Description: SciSlide Desktop for Ubuntu
+SHA256:
+ a347d38e0ed77789294a7b9d72ac95de8a4a583500c2f4b367a2929017cd7ccf 505 main/binary-amd64/Packages
+ 88abc2704d1a897b7ebfc4e010d5bf697c0b85055ddd6055bf34bbb90dd4575d 372 main/binary-amd64/Packages.gz
+ a347d38e0ed77789294a7b9d72ac95de8a4a583500c2f4b367a2929017cd7ccf 505 main/binary-arm64/Packages
+ 88abc2704d1a897b7ebfc4e010d5bf697c0b85055ddd6055bf34bbb90dd4575d 372 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEtJOQYU90ZFdXYr5Re0lcnkG/reEFAmsp650ACgkQe0lcnkG/
+reFKrw/+OvUCqI18RtZq374DCXTCJuYfeaMXQUugNUPHm4ZJZm+jK6zWMtkGdlFv
+jbBHwQrhf8EQ0z8mkAUc1pn7QqgJk5wThbAT+491ut4FQidSqu/LIjw6XDoG7bn5
+4mojzQNgKxqMayksk5PQSnbazRFEHZGqvKy2labgfFpcHfNz7LosiePez9A9MSDF
+sAwqetNRwT/ZiIHpEHHV2BJmuRZFcIEudkyP5DwDTWVpqvWyhHSQzpcU8NeW+ZFF
+I2YLfEThAw8s9JA/NZwbMzvyKe59SUI4CSYkKY7M7Szv2mWf19eLFHkNVu9pzH7u
+BpZ1rRb50iguBwQEGAOrBcjCcK5tEQjYGNHtbUFfaPSN3vR1fI8tNth6QubCl8ww
+CjNud1cBioav7jrqXmcBEHY1DudgWg0uNpggj/CAg7nPahk5MbWynOuw3HCOl9zu
+2ghce5bnKvLfVwoaTz9v+gywdbeONR7698tOibGeaRi34RtGfkOxsQXKjwozQy4k
+8h/Hvo5cctH9otwxhv5XKb2NNuehC/7swAz76acr+v6fl/YomIomhVroOdbluO/+
+VnkkqgIc90zTKU8s0IXbmggYHOLiTfaBWWflRFt8xG429R8HT/cPgPL6bjrPcS55
+DjUojVo4zfmM1uI0eivLwdS/iVjsjNOeyzsnPO6fT6ZEc61itLM=
+=0h+l
+-----END PGP SIGNATURE-----

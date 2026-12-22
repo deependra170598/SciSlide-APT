@@ -1,0 +1,13 @@
+Origin: SciSlide
+Label: SciSlide
+Suite: stable
+Codename: stable
+Date: Tue, 22 Dec 2026 03:16:45 GMT
+Architectures: amd64 arm64
+Components: main
+Description: SciSlide Desktop for Ubuntu
+SHA256:
+ a347d38e0ed77789294a7b9d72ac95de8a4a583500c2f4b367a2929017cd7ccf 505 main/binary-amd64/Packages
+ 88abc2704d1a897b7ebfc4e010d5bf697c0b85055ddd6055bf34bbb90dd4575d 372 main/binary-amd64/Packages.gz
+ a347d38e0ed77789294a7b9d72ac95de8a4a583500c2f4b367a2929017cd7ccf 505 main/binary-arm64/Packages
+ 88abc2704d1a897b7ebfc4e010d5bf697c0b85055ddd6055bf34bbb90dd4575d 372 main/binary-arm64/Packages.gz

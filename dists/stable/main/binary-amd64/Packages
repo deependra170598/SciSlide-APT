@@ -1,0 +1,15 @@
+Package: scislide
+Version: 0.16.1-2
+Section: office
+Priority: optional
+Architecture: all
+Maintainer: SciSlide <scislide@localhost.invalid>
+Installed-Size: 1957
+Depends: python3 (>= 3.8), xdg-utils
+Description: Offline scientific presentation editor
+ Create scientific slides and export PowerPoint and PDF files.
+ Requires an installed web browser such as Chromium or Firefox.
+Filename: pool/scislide_0.16.1-2_all.deb
+Size: 1432700
+SHA256: bf0244bb1055b7f1aa7f26d73c664e4bff47bb2394f1aff8f9cd295132be57d4
+
