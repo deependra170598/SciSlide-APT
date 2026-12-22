@@ -1,64 +1,123 @@
-# SciSlide Desktop 0.16.1 for Ubuntu
+# SciSlide Desktop for Ubuntu
 
-**Package revision 0.16.1-2** · Ubuntu desktop and Ubuntu on Windows (WSL)
+Create scientific presentations offline and export them to PDF or PowerPoint. This guide covers Ubuntu desktop and Ubuntu on Windows (WSL) on **amd64** and **arm64**.
 
-Read [LICENSE.txt](LICENSE.txt) before installing. This proprietary release is free for personal non-commercial use, teaching and non-commercial academic research. Share your presentations and the official download link. Obtain written permission before redistributing the installer, deploying it institution-wide or using it commercially.
+Read the [proprietary licence](LICENSE.txt) before installing. Save open projects as JSON before changing versions or browsers.
 
-## 1. Prepare the files
+## Install on a new computer
 
-Save open presentations as JSON before upgrading. Extract the release files together. Open an Ubuntu terminal in the folder containing the installer, its signature and the public key.
+Use an Ubuntu **Bash** terminal, including on WSL. You can start in any folder. You need internet access, sudo privileges and a browser. You do not need a GitHub account, a CERNBox folder or a private signing key.
 
-- On Ubuntu desktop, use the file manager’s **Open in Terminal** option in the extracted folder.
-- On WSL, a Windows Downloads folder usually appears under `/mnt/c/Users/YOUR_USERNAME/Downloads`. Use your Windows account folder name and include the extracted subfolder.
-- If the files are in your Ubuntu home directory under cernbox, run `cd ~/cernbox`.
-
-## 2. Verify the publisher and installer
-
-Obtain Deependra Sharma’s full SciSlide signing-key fingerprint through a trusted channel independent of the downloaded files. If GPG is unavailable, run `sudo apt install gnupg`. Display the supplied public key before importing it.
+### 1. Install the required tools
 
 ```bash
-gpg --show-keys --fingerprint SciSlide-public.asc
+sudo apt update && sudo apt install ca-certificates curl gnupg
 ```
 
-Compare the entire primary fingerprint with the independently obtained fingerprint. Stop if they differ, if you cannot confirm the fingerprint or if the file contains unexpected keys.
+### 2. Register the signed repository and install SciSlide
+
+Run the entire block once per Ubuntu installation. It checks the downloaded public key against the expected file hash and fingerprint before registering it. APT then verifies the signed repository and package hashes. The block stops on failure.
+
+Only run these instructions from a source you trust. The developer's public key fingerprint is `B49390614F7464575762BE517B495C9E41BFADE1`. Obtain it independently if you are unsure of this copy.
 
 ```bash
-gpg --import SciSlide-public.asc
-gpg --verify scislide_0.16.1-2_all.deb.asc scislide_0.16.1-2_all.deb
+(
+  set -euo pipefail
+  repo='https://deependra170598.github.io/SciSlide-APT'
+  expected='B49390614F7464575762BE517B495C9E41BFADE1'
+  keyhash='b80fe1061a64bafd8dc370f3af5d4c269521ac6ef2384c9c4bc4e80d45349a1d'
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+
+  curl -fsSL "$repo/SciSlide-public.asc" -o "$tmp/key.asc"
+  printf '%s  %s\n' "$keyhash" "$tmp/key.asc" | sha256sum -c -
+  actual=$(gpg --batch --show-keys --with-colons "$tmp/key.asc" |
+    awk -F: '$1=="fpr" && !seen {print $10; seen=1}')
+  if [ "$actual" != "$expected" ]; then
+    echo "Unexpected SciSlide signing key. Installation stopped." >&2
+    exit 1
+  fi
+
+  gpg --batch --dearmor -o "$tmp/scislide.gpg" "$tmp/key.asc"
+  curl -fsSL "$repo/dists/stable/InRelease" -o "$tmp/InRelease"
+  gpgv --keyring "$tmp/scislide.gpg" "$tmp/InRelease"
+
+  sudo install -d -m 0755 /etc/apt/keyrings
+  sudo install -m 0644 "$tmp/scislide.gpg" /etc/apt/keyrings/scislide.gpg
+  echo "deb [signed-by=/etc/apt/keyrings/scislide.gpg] $repo stable main" > "$tmp/scislide.list"
+  sudo install -m 0644 "$tmp/scislide.list" /etc/apt/sources.list.d/scislide.list
+  sudo apt-get -o APT::Update::Error-Mode=any update
+  sudo apt install scislide
+)
 ```
 
-Proceed only if verification succeeds with a good signature from the expected key or its signing subkey. Stop on a bad signature, unexpected signer or key validity error. A good signature alone cannot identify the developer without the fingerprint check.
-
-The detached signature covers the DEB only. If a SHA256SUMS file is supplied, run `sha256sum -c SHA256SUMS` in the same folder as an additional integrity check.
-
-## 3. Install or upgrade
+### 3. Check the installation and launch
 
 ```bash
-sudo apt install ./scislide_0.16.1-2_all.deb
 dpkg-query -W scislide
 scislide
 ```
 
-Check for version **0.16.1-2**. Run SciSlide as your regular user. APT may need internet access to fetch dependencies. The editor works offline.
+The first command prints the installed version. Run SciSlide as your regular user.
 
-On Ubuntu desktop, open **SciSlide** from Applications or use the terminal command above. A working Chrome, Chromium or Firefox installation is required for the usual browser launch options.
+- **Ubuntu desktop** — Open SciSlide from Applications or the terminal. Install a working Chrome, Chromium or Firefox browser if needed.
+- **WSL** — With Windows integration enabled, SciSlide tries Windows Edge or Chrome, then the default Windows HTML handler. You can skip Chromium Snap installation. Use `scislide --linux` only with a working Linux GUI and Linux browser.
 
-On WSL with Windows integration, SciSlide tries Edge or Chrome, then the Windows HTML file handler. No Chromium Snap is needed for this route. Use `scislide --linux` only if you have a Linux graphical session and a working Linux browser.
+## Update an existing installation
 
-## 4. Save and present
+If you registered the repository above, save your work and run the following commands when a new version is released.
 
-Use **Ctrl+S** to save an editable JSON project and **Ctrl+O** to open it. Save a separate copy with **Ctrl+Shift+S**. Recovery drafts depend on the browser and editor location. Keep backups before changing versions or browsers.
+```bash
+sudo apt update && sudo apt install --only-upgrade scislide
+```
 
-Press **F5** to present and **Esc** to exit. **Fit** shows the full slide. **Fill** covers the display and may crop the edges. Move the pointer to the bottom to reveal hidden controls. Use **Ctrl+P** for print or PDF and **Ctrl+Shift+P** for PowerPoint. Use the toolbar if your browser intercepts a shortcut.
+If you installed a local DEB only, complete the one-time repository setup above to receive APT updates.
 
-## Troubleshooting and removal
+## Alternative for a downloaded release
 
-If APT cannot find the file, check the current directory with `pwd` and the filename with `ls -l *.deb`. If the WSL launcher reports a missing Chromium Snap, check the installed revision and try the following command after running SciSlide once.
+For the **0.16.1-2** release, open a terminal in the extracted folder containing the DEB, its matching `.deb.asc` signature and `SciSlide-public.asc`. Install the tools in step 1 first. This method checks the pinned public key and detached signature before installation. It does not add an APT source. APT may still need internet access for dependencies.
+
+```bash
+(
+  set -euo pipefail
+  deb=scislide_0.16.1-2_all.deb
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  echo 'b80fe1061a64bafd8dc370f3af5d4c269521ac6ef2384c9c4bc4e80d45349a1d  SciSlide-public.asc' | sha256sum -c -
+  gpg --batch --dearmor -o "$tmp/scislide.gpg" SciSlide-public.asc
+  gpgv --keyring "$tmp/scislide.gpg" "$deb.asc" "$deb"
+  sudo apt install "./$deb"
+)
+```
+
+## Troubleshooting
+
+| Message or symptom | What to check |
+| --- | --- |
+| Unable to locate package scislide | Run `apt-cache policy scislide`. If there is no candidate, check that step 2 completed and inspect the output of `sudo apt update`. |
+| HTTP 404 | Check the [signed repository index](https://deependra170598.github.io/SciSlide-APT/dists/stable/InRelease). If it is unavailable, use the verified local release or wait for publication. |
+| Key hash mismatch, NO_PUBKEY or a bad signature | Stop. Check the release URL and obtain current key details from the developer. Keep APT signature checks enabled. |
+| WSL asks for the Chromium Snap | Try `scislide` without `--linux`. Check that Windows integration is enabled. After the first launch, open the editor with the command below. |
 
 ```bash
 explorer.exe "$(wslpath -w "$HOME/SciSlide/SciSlide-0.16.1.html")"
 ```
 
-To uninstall, save your projects and run `sudo apt remove scislide`. The launcher may leave editor copies in `~/SciSlide` and `%LOCALAPPDATA%\SciSlide\Ubuntu161`. Keep your project files when cleaning up these folders.
+## Save and present
+
+Use **Ctrl+S** to save a JSON project and **Ctrl+O** to reopen it. **Ctrl+Shift+S** saves a copy. Keep a separate backup because recovery drafts depend on the browser and editor location.
+
+Press **F5** to present and **Esc** to exit. **Fit** shows the entire slide. **Fill** may crop the edges. Move the pointer to the bottom to reveal controls. Use **Ctrl+P** for PDF and **Ctrl+Shift+P** for PowerPoint. If a shortcut is reserved by your browser, use the toolbar.
+
+## Uninstall
+
+Save your projects, then run `sudo apt remove scislide`. To also remove the dedicated repository and public key created in step 2, run the following commands.
+
+```bash
+sudo rm -f /etc/apt/sources.list.d/scislide.list /etc/apt/keyrings/scislide.gpg
+sudo apt update
+```
+
+The launcher may leave editor copies under `~/SciSlide` and `%LOCALAPPDATA%\SciSlide\Ubuntu161`. Keep your saved JSON projects.
 
 Copyright © 2026 Deependra Sharma. All rights reserved.
